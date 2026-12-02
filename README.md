@@ -13,7 +13,7 @@ An interactive Power BI dashboard analyzing new permanent residents to Newfoundl
 
 ## Data source
 
-Immigration, Refugees and Citizenship Canada (IRCC) open data on new permanent residents, published on the Government of Canada Open Government Portal.
+Immigration, Refugees and Citizenship Canada (IRCC) open data on new permanent residents, published on the Government of Canada Open Government Portal. File used: `EN_ODP-PR-ProvImmCat.xlsx` (permanent residents by province/territory and immigration category), downloaded as an Excel file and loaded into Power BI.
 
 > TODO: paste the exact dataset link and the date you downloaded it here.
 
@@ -21,16 +21,22 @@ Contains information licensed under the Open Government Licence – Canada.
 
 ## How the data was cleaned
 
-The raw file was not analysis-ready: it had stacked header rows, all provinces listed in a single column, and privacy-suppressed values shown as `--`. In Excel and Power Query I:
+The raw file was not analysis-ready: it had title and header rows above the table, many columns (one per year and category), and privacy-suppressed values shown as `--`. In Excel and Power Query I:
 
-1. Removed the extra header rows.
-2. Used **Fill Up** to label each row with its province and category.
-3. Filtered to the province(s) needed.
-4. **Unpivoted** the year columns into a single Year / Admissions structure.
-5. Set correct data types for every column.
-6. **Validated** the cleaned totals against the totals in the source file.
+1. Removed the title and note rows at the top and promoted the real headers.
+2. Kept only the rows that contain the table data.
+3. Merged the category columns into one label (for example, "Economic - Total").
+4. Filtered to the four main categories: Economic, Sponsored Family, Refugee & Protected Person, and All Other Immigration.
+5. Kept the category column and the yearly total columns (2015–2025).
+6. **Unpivoted** the year columns into a single Year / Admissions structure.
+7. Replaced `--` with `0` and removed commas, because Power BI reads them as text and cannot calculate with them. This is an assumption: `--` marks a suppressed value, not a confirmed zero.
+8. Extracted the year from the column names, set correct data types for every column, and renamed the columns.
+9. For the Atlantic comparison table, used **Fill Up** to label each row with its province.
+10. **Validated** the cleaned totals against the totals in the source file.
 
-All steps are saved in Power Query, so the pipeline is refreshable: replace the source file, click **Refresh**, and every cleaning step reruns.
+Result: one clean table with Category, Year and Admissions (44 rows) for NL, plus a separate table for the Atlantic comparison.
+
+All steps are saved in Power Query, so the pipeline is refreshable: if the source file has the same name, location and layout, replace it, click **Refresh**, and every cleaning step reruns. A different file layout would need the steps adjusted.
 
 ## Dashboard features
 
@@ -44,8 +50,8 @@ All steps are saved in Power Query, so the pipeline is refreshable: replace the 
 
 ## Limitations
 
-- IRCC suppresses small values for privacy (`--`). These cannot be counted, so totals for small categories may be slightly understated.
-- Figures are admissions of new permanent residents. They do not show how many newcomers stayed in the province afterward.
+- IRCC suppresses small values for privacy (`--`). These cannot be counted, and I treated them as 0 so totals could be calculated, so totals for small categories may be slightly understated.
+- Figures are admissions of new permanent residents. They show what changed over time, not why, and they do not show how many newcomers stayed in the province afterward.
 
 ## Repository contents
 
@@ -57,8 +63,4 @@ All steps are saved in Power Query, so the pipeline is refreshable: replace the 
 
 ## Tools
 
-Power BI Desktop · Power Query · DAX · Excel
-
----
-
-**Author:** Opemipo Ayenimelo, Computer Science graduate student, Memorial University of Newfoundland
+Power BI Desktop, Power Query, DAX, Excel

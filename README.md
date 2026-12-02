@@ -13,9 +13,11 @@ An interactive Power BI dashboard analyzing new permanent residents to Newfoundl
 
 ## Data source
 
-Immigration, Refugees and Citizenship Canada (IRCC) open data on new permanent residents, published on the Government of Canada Open Government Portal. File used: `EN_ODP-PR-ProvImmCat.xlsx` (permanent residents by province/territory and immigration category), downloaded as an Excel file and loaded into Power BI.
+Immigration, Refugees and Citizenship Canada (IRCC) open data on new permanent residents, published on the Government of Canada Open Government Portal.
 
-> TODO: paste the exact dataset link and the date you downloaded it here.
+- **Dataset:** "Permanent Residents – Monthly IRCC Updates", Canada - Permanent Residents by Province/Territory and Immigration Category
+- **File used:** `EN_ODP-PR-ProvImmCat.xlsx` (https://www.ircc.canada.ca/opendata-donneesouvertes/data/EN_ODP-PR-ProvImmCat.xlsx)
+- **Downloaded:** around October 8, 2026, as an Excel file, then loaded into Power BI. The dataset is updated monthly, so a newer download may have different figures.
 
 Contains information licensed under the Open Government Licence – Canada.
 
